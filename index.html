@@ -1,204 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feier Wang | Week 2 Reflection</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Times New Roman', Times, serif !important;
-            background-color: #f0e6ff;
-            color: #111111;
-        }
-
-        .lavender-card {
-            background-color: rgba(255, 255, 255, 0.85);
-            border: 1px solid #d8b4fe;
-            box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.1);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0e6ff">
+  <title>Feier Wang | Learning Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#171322; --muted:#625b70; --purple:#7c3aed; --line:#e5d8f7; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:Manrope,system-ui,sans-serif;
+      background:radial-gradient(ellipse at 86% 4%,rgba(168,130,255,.19),transparent 30rem),linear-gradient(145deg,#fbf9ff,#f0e6ff);
+      overflow-x:hidden;
+    }
+    .wrap { width:min(1080px,calc(100% - 40px)); margin-inline:auto; }
+    header { padding:30px 0 22px; border-bottom:1px solid rgba(173,145,205,.35); }
+    .brand { display:inline-block; color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:-.04em; font-size:1.05rem; }
+    .brand span { color:var(--purple); font:500 .72rem 'DM Mono',monospace; letter-spacing:.11em; margin-left:8px; }
+    .hero { padding:64px 0 28px; text-align:center; }
+    .eyebrow { color:var(--purple); font:500 .76rem 'DM Mono',monospace; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { font-size:clamp(2.4rem,7vw,4.7rem); line-height:1.02; letter-spacing:-.065em; margin:16px 0 12px; }
+    .intro { color:var(--muted); margin:0 auto; max-width:590px; line-height:1.7; font-size:1.02rem; }
+    .journal { padding:24px 0 74px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:20px; }
+    h2 { margin:0; font-size:1.38rem; letter-spacing:-.035em; }
+    .hint { margin:0; color:var(--muted); font-size:.84rem; }
+    .carousel-shell { position:relative; }
+    .bubble-track {
+      display:flex; gap:24px; overflow-x:auto; overflow-y:hidden; padding:30px 18px 42px;
+      scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none;
+      -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; cursor:grab;
+      overscroll-behavior-x:contain;
+    }
+    .bubble-track::-webkit-scrollbar { display:none; }
+    .bubble-track.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; user-select:none; }
+    .week-bubble {
+      position:relative; flex:0 0 238px; width:238px; height:238px; border-radius:50%;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; text-decoration:none; color:var(--ink); padding:30px;
+      scroll-snap-align:center; isolation:isolate; overflow:hidden;
+      background:
+        radial-gradient(ellipse at 31% 20%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.58) 13%,transparent 32%),
+        radial-gradient(circle at 60% 74%,rgba(216,180,254,.35),transparent 52%),
+        linear-gradient(145deg,rgba(255,255,255,.91),rgba(245,236,255,.77));
+      border:1px solid rgba(190,158,226,.82);
+      box-shadow:inset -11px -15px 26px rgba(124,58,237,.08),inset 8px 8px 16px rgba(255,255,255,.92),0 17px 35px rgba(92,61,127,.13);
+      transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+      animation:float 5.5s ease-in-out infinite;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .week-bubble:nth-child(2n) { animation-delay:-2.1s; }
+    .week-bubble:nth-child(3n) { animation-delay:-3.6s; }
+    .week-bubble::before {
+      content:""; position:absolute; z-index:-1; width:47px; height:19px; border-radius:50%;
+      top:34px; left:50px; transform:rotate(-35deg); background:rgba(255,255,255,.72); filter:blur(1px);
+    }
+    .week-bubble::after {
+      content:""; position:absolute; z-index:-1; inset:7px; border:1px solid rgba(255,255,255,.66); border-radius:50%;
+    }
+    .week-bubble:hover,.week-bubble:focus-visible {
+      transform:translateY(-9px) scale(1.035);
+      box-shadow:inset -11px -15px 26px rgba(124,58,237,.09),inset 8px 8px 16px #fff,0 24px 45px rgba(92,61,127,.22);
+      outline:none;
+    }
+    .week-bubble:focus-visible { outline:3px solid rgba(124,58,237,.55); outline-offset:5px; }
+    .week-number { color:var(--purple); font:500 .69rem 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .week-title { font-size:1.3rem; line-height:1.16; letter-spacing:-.045em; font-weight:800; margin:11px 0 9px; max-width:175px; }
+    .week-subtitle { color:var(--muted); font-size:.76rem; line-height:1.5; max-width:170px; }
+    .open-cue { margin-top:13px; color:var(--purple); font-size:.7rem; font-weight:700; letter-spacing:.02em; }
+    .bubble-track.is-dragging .week-bubble { pointer-events:none; }
+    .week-bubble.is-popping { animation:bubble-pop .38s cubic-bezier(.2,.8,.2,1) forwards !important; }
+    .bubble-fragment {
+      position:absolute; z-index:3; left:50%; top:50%; width:9px; height:9px; border-radius:50%;
+      background:linear-gradient(145deg,#fff,#d8b4fe); box-shadow:0 2px 9px #7c3aed35;
+      pointer-events:none; animation:bubble-fragment .4s ease-out forwards;
+    }
+    .controls { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:-11px; }
+    .scroll-button {
+      width:40px; height:40px; border-radius:50%; border:1px solid #d8b4fe;
+      background:rgba(255,255,255,.72); color:var(--purple); font-size:1.15rem;
+      cursor:pointer; box-shadow:0 5px 15px rgba(92,61,127,.1); transition:transform .2s,background .2s;
+    }
+    .scroll-button:hover { transform:scale(1.08); background:#fff; }
+    .scroll-help { color:var(--muted); font-size:.78rem; }
+    footer { border-top:1px solid var(--line); padding:22px 0 30px; color:var(--muted); font-size:.82rem; text-align:center; }
+    @keyframes float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+    @keyframes bubble-pop { 0% { transform:scale(1); opacity:1; filter:blur(0); } 45% { transform:scale(1.12); opacity:.8; } 100% { transform:scale(.72); opacity:0; filter:blur(5px); } }
+    @keyframes bubble-fragment { to { transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15); opacity:0; } }
+    @media(max-width:600px) {
+      .wrap { width:min(100% - 28px,1080px); }
+      .hero { padding:48px 0 16px; }
+      .section-head { display:block; }
+      .hint { margin-top:7px; }
+      .bubble-track { gap:15px; padding-inline:calc((100vw - 238px)/2); }
+      .week-bubble { flex-basis:218px; width:218px; height:218px; }
+      .week-title { font-size:1.2rem; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between py-8 px-4">
+<body>
+  <header><div class="wrap"><a class="brand" href="index.html">FEIER WANG <span>/ LEARNING JOURNAL</span></a></div></header>
+  <section class="wrap hero">
+    <div class="eyebrow">A collection of weekly learning notes</div>
+    <h1>Feier Wang's Blog</h1>
+    <p class="intro">Web Development Learning Journal. Drift through the weeks, find a reflection, and pop a bubble to open it.</p>
+  </section>
+  <main class="wrap journal">
+    <div class="section-head">
+      <h2>Weekly Reflections</h2>
+      <p class="hint">Drag with your mouse or swipe on a touch screen.</p>
+    </div>
+    <div class="carousel-shell">
+      <nav class="bubble-track" id="bubbleTrack" aria-label="Weekly reflections">
+        <a class="week-bubble" href="week2-reflection.html" aria-label="Week 2 reflection: first website">
+          <span class="week-number">Week 02</span><span class="week-title">Building my first website</span><span class="week-subtitle">Learning through trying and practice</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week3-web-scraper.html" aria-label="Week 3 web scraper reflection">
+          <span class="week-number">Week 03</span><span class="week-title">Web Scraper</span><span class="week-subtitle">Exploring Channel 4 programme data</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week4-reflection.html" aria-label="Week 4 reflection about AI and assignments">
+          <span class="week-number">Week 04</span><span class="week-title">AI &amp; assignments</span><span class="week-subtitle">British university students' use of AI</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week5-reflection.html" aria-label="Week 5 reflection about research process and challenges">
+          <span class="week-number">Week 05</span><span class="week-title">Process &amp; challenges</span><span class="week-subtitle">Reflection on research methods</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week6-reflection.html" aria-label="Week 6 reflection about friend platform data">
+          <span class="week-number">Week 06</span><span class="week-title">A friends' platform</span><span class="week-subtitle">Personal sharing, interests and social life</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week8-9-reflection.html" aria-label="Week 8 to 9 reflection about sensory mapping">
+          <span class="week-number">Week 08–09</span><span class="week-title">Sensory counter-map</span><span class="week-subtitle">Sensing Roger Stevens in new ways</span><span class="open-cue">Click to open ↗</span>
+        </a>
+        <a class="week-bubble" href="week10-reflection.html" aria-label="Week 10 reflection about plant, switch and LED">
+          <span class="week-number">Week 10</span><span class="week-title">Plant, switch &amp; LED</span><span class="week-subtitle">Exploring control and shared agency</span><span class="open-cue">Click to open ↗</span>
+        </a>
+      </nav>
+      <div class="controls">
+        <button class="scroll-button" id="scrollLeft" type="button" aria-label="Scroll reflections left">‹</button>
+        <span class="scroll-help">Swipe · drag · pop</span>
+        <button class="scroll-button" id="scrollRight" type="button" aria-label="Scroll reflections right">›</button>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap">© 2026 Feier Wang · Learning Journal</div></footer>
+  <script>
+    const track = document.getElementById('bubbleTrack');
+    let pointerDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let dragged = false;
 
-    <!-- Header Section -->
-    <header class="max-w-2xl mx-auto w-full text-center mb-10">
-        <h1 class="text-4xl font-bold tracking-tight text-black mb-2">Feier Wang's Blog</h1>
-        <p class="text-lg italic text-slate-700">Web Development Learning Journal</p>
-        <div class="w-16 h-0.5 bg-purple-400 mx-auto mt-4"></div>
-    </header>
+    track.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      pointerDown = true;
+      dragged = false;
+      startX = event.clientX;
+      startScroll = track.scrollLeft;
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointermove', event => {
+      if (!pointerDown) return;
+      const distance = event.clientX - startX;
+      if (Math.abs(distance) > 6) {
+        dragged = true;
+        track.classList.add('is-dragging');
+        track.scrollLeft = startScroll - distance;
+      }
+    });
+    const endPointer = () => {
+      pointerDown = false;
+      track.classList.remove('is-dragging');
+      if (dragged) track.dataset.dragged = 'true';
+    };
+    track.addEventListener('pointerup', endPointer);
+    track.addEventListener('pointercancel', endPointer);
 
-    <!-- Main Content -->
-    <main class="max-w-2xl mx-auto w-full my-auto">
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 transition-all duration-300 hover:shadow-2xl">
-            
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week 2 Reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Author: <span class="font-bold text-black">Feier Wang</span></p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
-                    Week 02
-                </span>
-            </div>
-
-            <!-- Reflection Quote -->
-            <div class="my-6 pl-6 border-l-4 border-purple-600">
-                <blockquote class="text-xl sm:text-2xl text-black leading-relaxed italic">
-                    "The week1 reflection: Its my first time to build my own website it seems a little difficult but i think i can do better after trying and exercising"
-                </blockquote>
-            </div>
-
-            <!-- Interactive Actions -->
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <button id="likeBtn" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50">
-                    <i id="likeIcon" class="fa-regular fa-heart text-purple-600"></i>
-                    <span id="likeCount" class="font-bold text-black">12</span> Likes
-                </button>
-                <button onclick="copyReflection()" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50">
-                    <i class="fa-regular fa-copy text-purple-600"></i> Copy Text
-                </button>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week 3 Web Scraper Reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Author: <span class="font-bold text-black">Feier Wang</span></p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
-                    Week 03
-                </span>
-            </div>
-
-            <div class="my-6 pl-6 border-l-4 border-purple-600">
-                <blockquote class="text-xl sm:text-2xl text-black leading-relaxed italic">
-                    "I used Web Scraper to collect Channel 4 programme titles. The dataset revealed homepage groupings, but only as a snapshot of a changing platform."
-                </blockquote>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week3-web-scraper.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> Read Reflection
-                </a>
-                <span class="text-slate-700"><span class="font-bold text-black">6</span> Collections</span>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week4 reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">the data of British university students using AI for assignments</p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">Week 04</span>
-            </div>
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week4-reflection.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> View Reflection
-                </a>
-                <span class="text-slate-700">Excel workbook</span>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week5 reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Process &amp; challenges</p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">Week 05</span>
-            </div>
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week5-reflection.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> View Reflection
-                </a>
-                <span class="text-slate-700">Research reflection</span>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week6 reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Platform activity, personal expression &amp; entertainment</p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">Week 06</span>
-            </div>
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week6-reflection.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> View Reflection
-                </a>
-                <span class="text-slate-700">Friend platform dataset</span>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week 8–9 Reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Sensing Roger Stevens: a multisensory counter-map</p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">Week 08–09</span>
-            </div>
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week8-9-reflection.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> View Reflection
-                </a>
-                <span class="text-slate-700">Sensory mapping &amp; digital ecologies</span>
-            </div>
-        </article>
-        <article class="lavender-card rounded-2xl p-8 sm:p-10 mt-6 transition-all duration-300 hover:shadow-2xl">
-            <div class="flex items-center justify-between pb-6 mb-6 border-b border-purple-200">
-                <div>
-                    <h2 class="text-2xl font-bold text-black">Week 10 Reflection</h2>
-                    <p class="text-sm text-slate-700 mt-1">Plant, switch, LED &amp; shared agency</p>
-                </div>
-                <span class="text-sm px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">Week 10</span>
-            </div>
-            <div class="mt-8 pt-6 border-t border-purple-200 flex items-center justify-between text-sm">
-                <a href="week10-reflection.html" class="flex items-center gap-2 hover:text-purple-700 transition-colors py-1 px-3 rounded-lg border border-purple-200 bg-purple-50 font-bold text-black">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-purple-600" aria-hidden="true"></i> View Reflection
-                </a>
-                <span class="text-slate-700">Plant–technology interaction</span>
-            </div>
-        </article>
-    </main>
-
-    <!-- Footer -->
-    <footer class="max-w-2xl mx-auto w-full text-center mt-12 text-sm text-slate-700 border-t border-purple-200 pt-6">
-        <p>&copy; 2026 Feier Wang. All rights reserved.</p>
-    </footer>
-
-    <script>
-        const likeBtn = document.getElementById('likeBtn');
-        const likeIcon = document.getElementById('likeIcon');
-        const likeCount = document.getElementById('likeCount');
-        let liked = false;
-
-        likeBtn.addEventListener('click', () => {
-            let count = parseInt(likeCount.innerText);
-            if (!liked) {
-                likeIcon.classList.replace('fa-regular', 'fa-solid');
-                likeIcon.classList.add('text-red-500');
-                likeCount.innerText = count + 1;
-                liked = true;
-            } else {
-                likeIcon.classList.replace('fa-solid', 'fa-regular');
-                likeIcon.classList.remove('text-red-500');
-                likeCount.innerText = count - 1;
-                liked = false;
-            }
-        });
-
-        function copyReflection() {
-            const textToCopy = "The week1 reflection: Its my first time to build my own website it seems a little difficult but i think i can do better after trying and practice";
-            const textarea = document.createElement('textarea');
-            textarea.value = textToCopy;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-
-            alert('Reflection copied to clipboard!');
-        }
-    </script>
+    function addPopFragments(bubble) {
+      const vectors = [[-64,-50],[-35,-72],[0,-80],[42,-66],[70,-28],[-73,18],[56,52],[16,75],[-29,64]];
+      vectors.forEach(([x,y],i) => {
+        const dot = document.createElement('span');
+        dot.className = 'bubble-fragment';
+        dot.style.setProperty('--dx', x + 'px');
+        dot.style.setProperty('--dy', y + 'px');
+        dot.style.animationDelay = (i * 12) + 'ms';
+        bubble.appendChild(dot);
+      });
+    }
+    track.addEventListener('click', event => {
+      const bubble = event.target.closest('.week-bubble');
+      if (!bubble) return;
+      if (track.dataset.dragged === 'true') {
+        event.preventDefault();
+        track.dataset.dragged = '';
+        return;
+      }
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.location.assign(bubble.href);
+        return;
+      }
+      addPopFragments(bubble);
+      bubble.classList.add('is-popping');
+      window.setTimeout(() => window.location.assign(bubble.href), 390);
+    });
+    document.getElementById('scrollLeft').addEventListener('click', () => track.scrollBy({left:-360,behavior:'smooth'}));
+    document.getElementById('scrollRight').addEventListener('click', () => track.scrollBy({left:360,behavior:'smooth'}));
+  </script>
 </body>
 </html>
