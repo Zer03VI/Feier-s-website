@@ -176,7 +176,10 @@
     const endPointer = () => {
       pointerDown = false;
       track.classList.remove('is-dragging');
-      if (dragged) track.dataset.dragged = 'true';
+      if (dragged) {
+        track.dataset.dragged = 'true';
+        window.setTimeout(() => { track.dataset.dragged = ''; }, 0);
+      }
     };
     track.addEventListener('pointerup', endPointer);
     track.addEventListener('pointercancel', endPointer);
